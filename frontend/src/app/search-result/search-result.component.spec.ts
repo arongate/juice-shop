@@ -320,6 +320,38 @@ describe('SearchResultComponent', () => {
         })
     })
 
+    describe('applyCategory', () => {
+        beforeEach(() => {
+            productService.search.mockReturnValue(of([
+                { id: 1, name: 'Apple', price: 1, description: 'd', image: 'i' },
+                { id: 2, name: 'Shirt', price: 2, description: 'd', image: 'i' }
+            ]))
+            component.ngAfterViewInit()
+            fixture.detectChanges()
+        })
+
+        it('should only keep products of the selected category', () => {
+            component.applyCategory([2])
+            expect(component.dataSource.data.map(p => p.id)).toEqual([2])
+            expect(component.resultsLength).toBe(1)
+        })
+
+        it('should restore all products when the category is cleared', () => {
+            component.applyCategory([2])
+            component.applyCategory(null)
+            expect(component.dataSource.data.map(p => p.id)).toEqual([1, 2])
+            expect(component.resultsLength).toBe(2)
+        })
+
+        it('should combine with the text search filter', () => {
+            activatedRoute.setQueryParameter('apple')
+            component.filterTable()
+            component.applyCategory([2])
+            expect(component.dataSource.filteredData.length).toBe(0)
+            expect(component.emptyState).toBe(true)
+        })
+    })
+
     describe('responsive page size handling', () => {
         it('should observe the products grid via ResizeObserver and recompute page size on resize', () => {
             const observeSpy = vi.fn()

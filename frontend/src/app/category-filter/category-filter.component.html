@@ -1,0 +1,29 @@
+<!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+-->
+
+@if (categories.length > 0) {
+  <nav class="category-filter" aria-label="Product categories">
+    <button
+      mat-stroked-button
+      type="button"
+      class="category-chip"
+      [class.selected]="selectedSlug === null"
+      [attr.aria-pressed]="selectedSlug === null"
+      (click)="select(null)">
+      {{ "TITLE_ALL_PRODUCTS" | translate }}
+    </button>
+    @for (category of categories; track category.id) {
+      <button
+        mat-stroked-button
+        type="button"
+        class="category-chip"
+        [class.selected]="selectedSlug === category.slug"
+        [attr.aria-pressed]="selectedSlug === category.slug"
+        (click)="select(category)">
+        {{ category.name }}
+      </button>
+    }
+  </nav>
+}

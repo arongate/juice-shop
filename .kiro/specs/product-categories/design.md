@@ -20,9 +20,8 @@ After product creation, for each product with `category`: `findOrCreate` the Cat
 ## Frontend (separate branch, stacked on backend)
 - `Services/category.service.ts`: `list()` -> `GET /rest/products/categories`.
 - `Models/category.model.ts`: `Category { id, name, slug, productIds }`.
-- `search-result` component: loads categories with `forkJoin`-independent call (failure -> `[]`), holds `selectedCategory`, filters `tableData` by `productIds`, syncs `?category=` query param, resets paginator.
-- Template: `mat-chip-listbox`-style row above the grid; "All" chip + one per category; `aria-pressed`.
-- i18n: only new key "All" via existing keys if available; no direct edits to `i18n/*.json` (Crowdin).
+- New `CategoryFilterComponent` (`app-category-filter`): loads categories (failure -> hidden), derives selection from `?category=` on every `NavigationEnd`, emits `categoryChange(productIds | null)`; buttons with `aria-pressed`, "All" reuses `TITLE_ALL_PRODUCTS` (no edits to `i18n/*.json`, Crowdin).
+- `SearchResultComponent` gets one new method `applyCategory(ids)` that swaps `dataSource.data` (text filter keeps working on top). `ngAfterViewInit`/`filterTable` are deliberately untouched: they sit inside RSN snippet regions (restfulXss/localXss challenges).
 
 ## Testing
 - Server unit: slug helper. API: `test/api/categories.test.ts`. Frontend: Vitest specs for service and component filtering. Cypress: category filter spec.

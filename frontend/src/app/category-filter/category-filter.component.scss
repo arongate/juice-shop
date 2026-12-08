@@ -1,0 +1,18 @@
+/*!
+ * Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
+ * SPDX-License-Identifier: MIT
+ */
+
+@use '../../styles/variables' as *;
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-s;
+  margin-bottom: $space-m;
+}
+
+.category-chip.selected {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
