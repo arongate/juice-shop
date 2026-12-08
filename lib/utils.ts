@@ -45,6 +45,10 @@ export const containsOrEscaped = function (str: string, element: string) {
   return (str ? str.includes(element) : false) || containsEscaped(str, element)
 }
 
+export const slugify = (text: string) => {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+}
+
 export const unquote = function (str: string) {
   if (str && str.startsWith('"') && str.endsWith('"')) {
     return str.substring(1, str.length - 1)

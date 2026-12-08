@@ -6,6 +6,7 @@ import { BasketItemModel } from './basketitem'
 import { ChallengeModel } from './challenge'
 import { ChallengeDependencyModel } from './challengeDependency'
 import { CardModel } from './card'
+import { CategoryModel } from './category'
 import { ComplaintModel } from './complaint'
 import { FeedbackModel } from './feedback'
 import { HintModel } from './hint'
@@ -13,6 +14,7 @@ import { ImageCaptchaModel } from './imageCaptcha'
 import { MemoryModel } from './memory'
 import { PrivacyRequestModel } from './privacyRequests'
 import { ProductModel } from './product'
+import { ProductCategoryModel } from './productCategory'
 import { QuantityModel } from './quantity'
 import { RecycleModel } from './recycle'
 import { SecurityAnswerModel } from './securityAnswer'
@@ -104,6 +106,21 @@ const relationsInit = (_sequelize: Sequelize) => {
     foreignKeyConstraint: true,
     foreignKey: {
       name: 'ProductId'
+    }
+  })
+
+  ProductCategoryModel.belongsTo(ProductModel, {
+    constraints: true,
+    foreignKeyConstraint: true,
+    foreignKey: {
+      name: 'ProductId'
+    }
+  })
+  ProductCategoryModel.belongsTo(CategoryModel, {
+    constraints: true,
+    foreignKeyConstraint: true,
+    foreignKey: {
+      name: 'CategoryId'
     }
   })
 

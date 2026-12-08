@@ -16,6 +16,8 @@ import { FeedbackModel } from '../models/feedback'
 import { HintModel } from '../models/hint'
 import { MemoryModel } from '../models/memory'
 import { ProductModel } from '../models/product'
+import { CategoryModel } from '../models/category'
+import { ProductCategoryModel } from '../models/productCategory'
 import { QuantityModel } from '../models/quantity'
 import { RecycleModel } from '../models/recycle'
 import { SecurityAnswerModel } from '../models/securityAnswer'
@@ -435,6 +437,16 @@ async function createProducts () {
     datacache.setRetrieveBlueprintChallengeFile(blueprint)
   }
 
+  // categories are created up front (sequentially) to avoid racing on the unique constraints
+  const categoryIds = new Map<string, number>()
+  for (const name of new Set(products.map(({ category }) => category).filter((c): c is string => !!c))) {
+    await CategoryModel.create({ name, slug: utils.slugify(name) }).then(
+      (category) => categoryIds.set(name, category.id)
+    ).catch((err: unknown) => {
+      logger.error(`Could not insert Category ${name}: ${utils.getErrorMessage(err)}`)
+    })
+  }
+
   return await Promise.all(
     products.map(
       async ({ reviews = [], useForChristmasSpecialChallenge = false, urlForProductTamperingChallenge = false, fileForRetrieveBlueprintChallenge = false, deletedDate = false, ...product }) =>
@@ -459,6 +471,11 @@ async function createProducts () {
                   datacache.challenges.changeProductChallenge.description,
                   config.get('challenges.overwriteUrlForProductTamperingChallenge'),
                   persistedProduct)
+              })
+            }
+            if (product.category && categoryIds.has(product.category)) {
+              await ProductCategoryModel.create({ ProductId: persistedProduct.id, CategoryId: categoryIds.get(product.category)! }).catch((err: unknown) => {
+                logger.error(`Could not assign category "${product.category}" to product ${product.name}: ${utils.getErrorMessage(err)}`)
               })
             }
             if (deletedDate) void deleteProduct(persistedProduct.id) // TODO Rename into "isDeleted" or "deletedFlag" in config for v14.x release
