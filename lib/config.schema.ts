@@ -142,6 +142,7 @@ export const ProductSchema = z.object({
   price: z.number(),
   description: z.string(),
   image: z.string(),
+  category: z.string().optional(),
   alternateImages: z.array(AlternateImageSchema).optional(),
   deluxePrice: z.number().optional(),
   limitPerUser: z.number().optional(),
