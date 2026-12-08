@@ -11,6 +11,16 @@ import * as utils from '../../lib/utils'
 import { ProxyAgent } from 'proxy-agent'
 
 void describe('utils', () => {
+  void describe('slugify', () => {
+    void it('lowercases and replaces non-alphanumeric runs with a hyphen', () => {
+      assert.equal(utils.slugify('Juices & Drinks'), 'juices-drinks')
+    })
+
+    void it('trims leading and trailing separators', () => {
+      assert.equal(utils.slugify('  Art & Collectibles! '), 'art-collectibles')
+    })
+  })
+
   void describe('toSimpleIpAddress', () => {
     void it('returns ipv6 address unchanged', () => {
       assert.equal(utils.toSimpleIpAddress('2001:0db8:85a3:0000:0000:8a2e:0370:7334'), '2001:0db8:85a3:0000:0000:8a2e:0370:7334')

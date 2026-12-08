@@ -9,6 +9,7 @@ import { BasketModelInit } from './basket'
 import { BasketItemModelInit } from './basketitem'
 import { CaptchaModelInit } from './captcha'
 import { CardModelInit } from './card'
+import { CategoryModelInit } from './category'
 import { ChallengeModelInit } from './challenge'
 import { ChallengeDependencyModelInit } from './challengeDependency'
 import { ComplaintModelInit } from './complaint'
@@ -19,6 +20,7 @@ import { ImageCaptchaModelInit } from './imageCaptcha'
 import { MemoryModelInit } from './memory'
 import { PrivacyRequestModelInit } from './privacyRequests'
 import { ProductModelInit } from './product'
+import { ProductCategoryModelInit } from './productCategory'
 import { QuantityModelInit } from './quantity'
 import { RecycleModelInit } from './recycle'
 import { relationsInit } from './relations'
@@ -53,6 +55,7 @@ function initModels (seq: Sequelize) {
   CardModelInit(seq)
   ChallengeModelInit(seq)
   ChallengeDependencyModelInit(seq)
+  CategoryModelInit(seq)
   ComplaintModelInit(seq)
   DeliveryModelInit(seq)
   FeedbackModelInit(seq)
@@ -61,6 +64,7 @@ function initModels (seq: Sequelize) {
   MemoryModelInit(seq)
   PrivacyRequestModelInit(seq)
   ProductModelInit(seq)
+  ProductCategoryModelInit(seq)
   QuantityModelInit(seq)
   RecycleModelInit(seq)
   SecurityAnswerModelInit(seq)

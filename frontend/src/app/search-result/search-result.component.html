@@ -16,6 +16,10 @@
     <div id="search-result-heading"></div>
   </div>
 
+  @if (dataSource) {
+    <app-category-filter (categoryChange)="applyCategory($event)"></app-category-filter>
+  }
+
   @if (!emptyState) {
     <div class="products-grid">
       @for (item of gridDataSource | async; track item.id) {

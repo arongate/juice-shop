@@ -23,6 +23,7 @@ import { MatButtonModule } from '@angular/material/button'
 import { MatCardModule, MatCardTitle, MatCardContent } from '@angular/material/card'
 import { AsyncPipe } from '@angular/common'
 import { ProductComponent } from '../product/product.component'
+import { CategoryFilterComponent } from '../category-filter/category-filter.component'
 
 library.add(faEye, faCartPlus)
 
@@ -31,7 +32,7 @@ library.add(faEye, faCartPlus)
   selector: 'app-search-result',
   templateUrl: './search-result.component.html',
   styleUrls: ['./search-result.component.scss'],
-  imports: [MatCardModule, TranslateModule, MatButtonModule, MatCardTitle, MatCardContent, MatPaginator, AsyncPipe, ProductComponent]
+  imports: [MatCardModule, TranslateModule, MatButtonModule, MatCardTitle, MatCardContent, MatPaginator, AsyncPipe, ProductComponent, CategoryFilterComponent]
 })
 export class SearchResultComponent implements OnDestroy, AfterViewInit {
   private readonly deluxeGuard = inject(DeluxeGuard)
@@ -57,6 +58,8 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
   private gridDataSourceSubscription?: Subscription
   private resizeObserver?: ResizeObserver
   public emptyState = false
+  private allEntries?: ProductTableEntry[]
+  private allEntriesSource?: MatTableDataSource<ProductTableEntry>
 
   // vuln-code-snippet start restfulXssChallenge
   ngAfterViewInit () {
@@ -161,6 +164,20 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
     }
   }
   // vuln-code-snippet end localXssChallenge xssBonusChallenge
+
+  applyCategory (productIds: number[] | null) {
+    if (this.allEntriesSource !== this.dataSource) {
+      this.allEntriesSource = this.dataSource
+      this.allEntries = this.dataSource.data
+    }
+    const entries = productIds === null ? this.allEntries! : this.allEntries!.filter((entry) => productIds.includes(entry.id))
+    this.dataSource.data = entries
+    this.resultsLength = entries.length
+    this.paginator.firstPage()
+    this.updatePageSizeOptions()
+    this.emptyState = this.dataSource.filteredData.length === 0
+    this.cdRef.detectChanges()
+  }
 
   private setupResponsivePageSize () {
     const grid = this.elRef.nativeElement.querySelector('.products-grid')
